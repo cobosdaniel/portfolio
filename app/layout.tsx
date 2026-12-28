@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daniel Cobos",
+  title: "Daniel Cobos | Full-Stack Software Engineer",
   description:
-    "Portfolio of Daniel Cobos — Full-Stack Software Engineer with front-end depth in React, Next.js, and TypeScript.",
+    "Explore Daniel Cobos’s software projects, including real-time Twitch analytics with Fwitz and a barcode-based food diary built with React and ASP.NET Core.",
 };
 
 export default function RootLayout({

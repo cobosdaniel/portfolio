@@ -2,31 +2,37 @@ import Image from "next/image";
 import Link from "next/link";
 
 const skills = {
-  Languages: ["Python", "JavaScript", "TypeScript", "Java", "C/C++", "Shell Script", "HTML/CSS"],
-  "Frameworks & Libraries": ["React", "Next.js", "Tailwind CSS", "FastAPI", "Flask"],
-  "Tools & Platforms": ["MySQL", "Git", "REST APIs", "WebSockets", "EventSub", "OAuth 2.0", "Agile/Scrum", "Linux"],
-  "Cloud & Deployment": ["Vercel", "Railway"],
+  Languages: ["C#", "Python", "JavaScript", "TypeScript", "Java", "C/C++", "Shell Script", "HTML/CSS"],
+  "Frameworks & Libraries": ["React", "Next.js", "Tailwind CSS", "ASP.NET Core", "FastAPI", "Flask"],
+  "Tools & Platforms": ["Git", "REST APIs", "WebSockets", "EventSub", "OAuth 2.0", "Agile/Scrum", "Linux"],
+  "Databases & Deployment": ["SQLite", "MySQL", "Vercel", "Railway"],
 };
 
 const projects = [
-  {
-    title: "Portfolio Site",
-    period: "danielcobos.dev",
-    description:
-      "This site. Built and deployed with Next.js, TypeScript, and Tailwind CSS, with CI/CD via Vercel triggering automatic production deploys on every push to main.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    code: "https://github.com/cobosdaniel/portfolio",
-    live: "https://danielcobos.dev",
-  },
   {
     title: "Twitch Channel Points Tracker",
     role: "Founder · Fwitz.com",
     period: "Jan 2026 – Present",
     description:
-      "A full-stack app to track and analyze Twitch Channel Points redemptions in real time. Integrates Twitch OAuth 2.0 and EventSub WebSocket APIs to ingest live redemption events across concurrent streams, fanning out updates to a live analytics dashboard with per-streamer leaderboards and redemption history.",
+      "Track Channel Points across multiple live streams. A FastAPI service receives Twitch EventSub events over WebSockets and updates each streamer’s leaderboard and redemption history in real time.",
     tags: ["React", "TypeScript", "FastAPI", "Python", "MySQL", "WebSocket", "OAuth 2.0"],
     code: "https://github.com/cobosdaniel/Streamer-Social",
     live: "https://fwitz.com",
+  },
+  {
+    title: "Food Tracker",
+    period: "Dec 2026",
+    description:
+      "Scan a barcode with a phone camera or upload a photo to log a meal. The browser decodes the barcode locally, then the API looks up nutrition data through Open Food Facts. Interactive charts compare daily intake with the goals in effect that day.",
+    tags: ["React", "TypeScript", "C#", "ASP.NET Core", "SQLite", "ZXing"],
+  },
+  {
+    title: "Portfolio Site",
+    period: "danielcobos.dev",
+    description:
+      "I built this site with Next.js and Tailwind CSS. Vercel builds and deploys the site automatically when changes reach the main branch.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    code: "https://github.com/cobosdaniel/portfolio",
   },
 ];
 
@@ -83,13 +89,12 @@ export default function Home() {
               Daniel Cobos
             </h1>
             <p className="text-sm sm:text-base text-black/70 dark:text-white/70 mt-1">
-              Full-Stack Software Engineer — React, Next.js, and real-time systems.
+              Full-Stack Software Engineer · Founder of Fwitz
             </p>
             <p className="text-sm sm:text-base text-black/60 dark:text-white/60 mt-3 max-w-2xl">
-              Front-end depth in React, Next.js, and TypeScript, with hands-on experience
-              building real-time, event-driven systems. I&apos;m into anime, gaming, and
-              streaming/content creation — and I like folding those passions into my
-              personal projects.
+              I build web apps with React and TypeScript, backed by Python and C#.
+              My interest in streaming led me to build Fwitz, where Twitch streamers
+              can see how viewers spend Channel Points as redemptions happen.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
@@ -120,30 +125,6 @@ export default function Home() {
                 LinkedIn
               </Link>
             </div>
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section>
-          <h2 className="text-xl font-semibold mb-4">Skills</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {Object.entries(skills).map(([category, items]) => (
-              <div key={category} className="rounded-2xl border p-4">
-                <h3 className="font-medium text-sm text-black/60 dark:text-white/60 mb-2">
-                  {category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-lg bg-black/5 dark:bg-white/10 px-2.5 py-1 text-xs sm:text-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -195,6 +176,30 @@ export default function Home() {
                   </div>
                 )}
               </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section>
+          <h2 className="text-xl font-semibold mb-4">Skills</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category} className="rounded-2xl border p-4">
+                <h3 className="font-medium text-sm text-black/60 dark:text-white/60 mb-2">
+                  {category}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-lg bg-black/5 dark:bg-white/10 px-2.5 py-1 text-xs sm:text-sm"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
